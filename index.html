@@ -3,294 +3,423 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevOps · Git &amp; GitHub · استضافة الويب — سلايدات T.A Alanowd Fawaz</title>
-  <meta name="description" content="محتوى سلايدات DevOps وGit وGitHub ودليل الاستضافة على GitHub Pages وNetlify وInfinityFree وFirebase">
+  <title>أكاديمية DevOps &amp; Git · سلايدات T.A Alanowd Fawaz</title>
+  <meta name="description" content="منصة تفاعلية شاملة لسلايدات DevOps وGit وGitHub والاستضافة على GitHub Pages وNetlify وInfinityFree وFirebase">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
-    <div class="brand">DevOps &amp; Git/GitHub <span>· استضافة الويب</span></div>
-    <div class="top-actions">
-      <span class="badge">T.A Alanowd Fawaz</span>
-      <button id="printBtn" class="ghost-btn" title="طباعة / حفظ PDF">🖨️ PDF</button>
+  <!-- خلفية متحركة -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- شريط علوي -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#hero">
+        <span class="logo-mark">&lt;/&gt;</span>
+        <span class="logo-text">DevOps <em>Academy</em></span>
+      </a>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="ابحث في السلايدات والأوامر... (Ctrl+K)" autocomplete="off">
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" title="تبديل المظهر">🌙</button>
+        <button class="icon-btn" id="slidesBtn" title="وضع العرض بالشرائح">▣</button>
+        <button class="icon-btn" id="printBtn" title="طباعة / PDF">🖨️</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" title="القائمة">☰</button>
+      </div>
     </div>
+    <div class="scroll-progress"><div id="scrollProgress"></div></div>
   </header>
 
-  <div class="layout">
+  <div class="shell">
+    <!-- القائمة الجانبية -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-title">فهرس السلايدات</div>
-      <nav id="toc"></nav>
-      <div class="sidebar-foot">
-        <span id="progressText">0 / 0</span>
-        <div class="progress"><div id="progressBar"></div></div>
+      <div class="side-head">
+        <div class="side-title">فهرس المنصة</div>
+        <div class="side-progress">
+          <span id="progressLabel">0% مكتمل</span>
+          <div class="mini-bar"><div id="miniBar"></div></div>
+        </div>
+      </div>
+      <nav id="sideNav"></nav>
+      <div class="side-foot">
+        <div class="side-badge">T.A Alanowd Fawaz</div>
+        <div class="side-note">24 شريحة · 4 منصات استضافة</div>
       </div>
     </aside>
 
+    <!-- المحتوى الرئيسي -->
     <main id="main">
-      <!-- 1 -->
-      <article class="slide cover" id="s01" data-title="الغلاف">
-        <p class="kicker">مادة DevOps · Git / GitHub · Hosting</p>
-        <h1>من التطوير إلى النشر</h1>
-        <p class="lead">ملف شامل لسلايدات الدكتورة / <strong>T.A Alanowd Fawaz</strong>: مفاهيم DevOps، إدارة الإصدارات بـ Git وGitHub، ودليل استضافة صفحات HTML على أربع منصات: <strong>GitHub Pages · Netlify · InfinityFree · Firebase</strong>.</p>
-        <div class="pill-row">
-          <span class="pill">DevOps</span><span class="pill">CI/CD</span><span class="pill">Git</span>
-          <span class="pill">GitHub</span><span class="pill">Firebase</span><span class="pill">Netlify</span>
-          <span class="pill">InfinityFree</span><span class="pill">HTML</span>
+
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero" data-nav="الرئيسية" data-track="intro">
+        <div class="hero-glow"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> محتوى سلايدات الدكتورة / T.A Alanowd Fawaz</div>
+            <h1>من <span class="grad">DevOps</span> إلى <span class="grad2">النشر على السحابة</span></h1>
+            <p class="hero-lead">تجربة تفاعلية ضخمة تغطي مفاهيم DevOps وCI/CD، إدارة الإصدارات بـ Git وGitHub، ثم استضافة صفحات HTML على أربع منصات: <strong>GitHub Pages · Netlify · InfinityFree · Firebase</strong>.</p>
+            <div class="hero-actions">
+              <a href="#devops-intro" class="btn btn-primary">ابدأ التعلّم ←</a>
+              <a href="#hosting-compare" class="btn btn-ghost">جدول الاستضافة</a>
+              <button class="btn btn-ghost" id="heroQuizBtn">🎯 اختبر نفسك</button>
+            </div>
+            <div class="hero-tags">
+              <span>DevOps</span><span>CI/CD</span><span>Git</span><span>GitHub</span>
+              <span>Firebase</span><span>Netlify</span><span>InfinityFree</span><span>HTML/CSS/JS</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="orbit-card">
+              <div class="orbit-ring r1"></div><div class="orbit-ring r2"></div>
+              <div class="orbit-core">&lt;/&gt;</div>
+              <div class="orbit-node n1">Dev</div>
+              <div class="orbit-node n2">Ops</div>
+              <div class="orbit-node n3">Git</div>
+              <div class="orbit-node n4">CI/CD</div>
+              <div class="orbit-node n5">Deploy</div>
+            </div>
+          </div>
         </div>
-        <p class="note">💡 استخدم الأسهم <kbd>→</kbd> <kbd>←</kbd> أو أزرار التنقل في الأسفل، أو اضغط <kbd>🖨️ PDF</kbd> لحفظ السلايدات كملف PDF.</p>
-      </article>
+        <div class="stat-row">
+          <div class="stat"><b data-count="24">0</b><span>شريحة تفاعلية</span></div>
+          <div class="stat"><b data-count="4">0</b><span>منصات استضافة</span></div>
+          <div class="stat"><b data-count="38">0</b><span>أمر Git وDeploy</span></div>
+          <div class="stat"><b data-count="10">0</b><span>أسئلة اختبار</span></div>
+        </div>
+      </section>
 
-      <!-- 2 -->
-      <article class="slide" id="s02" data-title="What is DevOps?">
-        <h2>◄ What is DevOps?</h2>
-        <p>DevOps is a <strong>cross-disciplinary practice</strong> where application development (dev) works together with IT operations (ops) to improve product quality and accelerate time to market.</p>
-        <p>In a DevOps framework, developers and IT managers collaborate with experts in <strong>quality control, security, and support</strong>.</p>
-        <div class="callout"><strong>الخلاصة:</strong> ثقافة تعاون بين التطوير والعمليات والجودة والأمن والدعم لتسريع التسليم وتحسين الجودة.</div>
-      </article>
+      <!-- ============ ROADMAP ============ -->
+      <section class="section" id="roadmap" data-nav="خريطة المحتوى" data-track="intro">
+        <div class="sec-head"><span class="sec-num">00</span><div><h2>خريطة الرحلة</h2><p>أربعة مسارات متصلة من الفكرة حتى الرابط الحي</p></div></div>
+        <div class="roadmap-grid">
+          <a href="#devops-intro" class="track-card t-devops"><div class="track-ico">⚙️</div><h3>1. DevOps</h3><p>الثقافة، CI/CD، السحابة، الفوائد والأدوات</p><span class="track-link">استكشف ←</span></a>
+          <a href="#git-intro" class="track-card t-git"><div class="track-ico">🌿</div><h3>2. Git</h3><p>التثبيت، المستودع، Staging، الفروع والدمج</p><span class="track-link">استكشف ←</span></a>
+          <a href="#github-intro" class="track-card t-github"><div class="track-ico">🐙</div><h3>3. GitHub</h3><p>المستودعات، الـ Push، التعاون وVS Code</p><span class="track-link">استكشف ←</span></a>
+          <a href="#hosting-compare" class="track-card t-host"><div class="track-ico">🚀</div><h3>4. الاستضافة</h3><p>GitHub Pages · Netlify · InfinityFree · Firebase</p><span class="track-link">استكشف ←</span></a>
+        </div>
+      </section>
 
-      <!-- 3 -->
-      <article class="slide" id="s03" data-title="How DevOps Works?">
-        <h2>◄ How DevOps Works?</h2>
-        <ul>
-          <li>الهدف من هذا التعاون هو تسليم الكود بسرعة ضمن حلقة متصلة من <strong>الدمج المستمر والتسليم المستمر (CI/CD)</strong>.</li>
-          <li>يبني DevOps على الإصدارات المتكررة وCI/CD في منهجيات Agile، ويضيف <strong>إدارة البنية التحتية</strong> إلى عملية التطوير لجعل التسليم أكثر مرونة وديناميكية.</li>
-          <li>يعتمد ذلك على التعاون المستمر بين إدارة وحدة الأعمال، المطورين، ضمان الجودة (QA)، وعمليات IT.</li>
-          <li>يستبدل DevOps <strong>الجزر المنعزلة (Silos)</strong> والوصفات الوظيفية الجامدة والاختناقات بنموذج مرن متعدد التخصصات يدعم الابتكار والتحسين المستمر.</li>
-        </ul>
-        <div class="flow"><span>Plan</span>→<span>Code</span>→<span>Build</span>→<span>Test</span>→<span>Deploy</span>→<span>Monitor</span>↺</div>
-      </article>
+      <!-- ============ DEVOPS ============ -->
+      <section class="track-banner" id="track-devops">
+        <span>MODULE 01</span><h2>عالم DevOps</h2><p>كيف تتعاون الفرق لتسليم برمجيات أسرع وأكثر أماناً</p>
+      </section>
 
-      <!-- 4 -->
-      <article class="slide" id="s04" data-title="Cloud DevOps">
-        <h2>◄ Cloud DevOps</h2>
-        <ul>
-          <li>عندما تعمل فرق DevOps في <strong>السحابة</strong> تحصل على وصول أسهل إلى موارد عتادية قابلة للتوسّع، مما يسرّع بناء واختبار ونشر التحديثات والعروض الجديدة.</li>
-          <li>يصبح الفريق أكثر كفاءة: يمكن للفريق متعدد التخصصات الاستفادة من <strong>المحاكاة الافتراضية (Virtualization)</strong> و<strong>الحاويات (Containerization)</strong> لتطوير واختبار التطبيقات في <strong>بيئات متطابقة في الوقت نفسه</strong> وتوفير موارد إضافية عند الحاجة.</li>
-        </ul>
-      </article>
+      <section class="section" id="devops-intro" data-nav="What is DevOps?" data-track="DevOps">
+        <div class="sec-head"><span class="sec-num">01</span><div><h2>◄ What is DevOps?</h2><p>ممارسة متعددة التخصصات تجمع التطوير والعمليات</p></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>التعريف الرسمي من السلايد</h3>
+            <p><strong>DevOps is a cross-disciplinary practice</strong> where application development <code>(dev)</code> works together with IT operations <code>(ops)</code> to improve <strong>product quality</strong> and accelerate <strong>time to market</strong>.</p>
+            <p>In a DevOps framework, developers and IT managers collaborate with experts in <strong>quality control, security, and support</strong>.</p>
+            <div class="callout info">💡 <strong>الخلاصة:</strong> DevOps ليس أداة واحدة، بل ثقافة.workflow تجمع كل الأطراف في حلقة واحدة بدل تسليم العمل «من فوق الجدار».</div>
+          </div>
+          <div class="panel roles-panel">
+            <h3>الفرق المتعاونة</h3>
+            <div class="role-cloud">
+              <div class="role r1">👨‍💻 Developers</div>
+              <div class="role r2">🖥️ IT Operations</div>
+              <div class="role r3">✅ Quality Control</div>
+              <div class="role r4">🔐 Security</div>
+              <div class="role r5">🛠️ Support</div>
+              <div class="role r6">📊 Business Unit</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- 5 -->
-      <article class="slide" id="s05" data-title="DevOps Benefits">
-        <h2>◄ DevOps Benefits</h2>
+      <section class="section" id="devops-how" data-nav="How DevOps Works" data-track="DevOps">
+        <div class="sec-head"><span class="sec-num">02</span><div><h2>◄ How DevOps Works?</h2><p>حلقة CI/CD المستمرة وإزالة الجزر المنعزلة</p></div></div>
+        <div class="cycle-wrap">
+          <div class="cycle" id="cycle">
+            <button class="cycle-node active" data-step="0"><span>📋</span><b>Plan</b></button>
+            <button class="cycle-node" data-step="1"><span>✍️</span><b>Code</b></button>
+            <button class="cycle-node" data-step="2"><span>🔨</span><b>Build</b></button>
+            <button class="cycle-node" data-step="3"><span>🧪</span><b>Test</b></button>
+            <button class="cycle-node" data-step="4"><span>🚀</span><b>Deploy</b></button>
+            <button class="cycle-node" data-step="5"><span>📈</span><b>Monitor</b></button>
+            <div class="cycle-center">CI/CD<br>LOOP</div>
+          </div>
+          <div class="cycle-detail" id="cycleDetail">اضغط على أي مرحلة لعرض تفاصيلها</div>
+        </div>
         <div class="grid3">
-          <div class="card"><h3>1. CODE</h3><ul><li>إصدار أسرع وأكثر تكراراً</li><li>إصلاح الأخطاء (bug fixes)</li><li>وصول الميزات للسوق مبكراً</li></ul></div>
-          <div class="card"><h3>2. IMPROVEMENT SUPPORT</h3><ul><li>تكرارات ومراقبة واختبار مستمرة</li><li>تجربة مستخدم إيجابية</li><li>ميزة تنافسية قوية</li></ul></div>
-          <div class="card"><h3>3. SECURITY</h3><ul><li>أفضل ممارسات ولوائح الأمان</li><li>إدارة أمنية مدمجة ومؤتمتة ومراقبة باستمرار</li></ul></div>
+          <div class="mini-card"><b>تسليم سريع</b><p>الهدف: إرسال الكود بسرعة في حلقة متصلة من <strong>Continuous Integration</strong> و<strong>Continuous Delivery</strong>.</p></div>
+          <div class="mini-card"><b>امتداد Agile</b><p>يبني على الإصدارات المتكررة وCI/CD، ويضيف <strong>إدارة البنية التحتية</strong> لجعل التسليم أكثر مرونة وديناميكية.</p></div>
+          <div class="mini-card"><b>كسر Silos</b><p>يستبدل الجزر المنعزلة والوصفات الجامدة والاختناقات بنموذج مرن يدعم الابتكار والتحسين المستمر.</p></div>
         </div>
-      </article>
+      </section>
 
-      <!-- 6 -->
-      <article class="slide" id="s06" data-title="Adaptability &amp; Tools">
-        <h2>◄ Adaptability / How to Begin Using DevOps in Your Team?</h2>
-        <h2 style="margin-top:1.4rem">◄ DevOps Tools</h2>
-        <p class="note">📌 هذان العنوانان ظهرا في السلايدات كعناوين فقط (مع رسوم/صور لم تصل كنص). أمثلة شائعة تُدرَّس عادةً:</p>
-        <div class="pill-row">
-          <span class="pill">Git / GitHub</span><span class="pill">GitLab</span><span class="pill">Jenkins</span>
-          <span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Ansible</span>
-          <span class="pill">Terraform</span><span class="pill">Prometheus</span><span class="pill">Firebase / Netlify</span>
+      <section class="section" id="devops-cloud" data-nav="Cloud DevOps" data-track="DevOps">
+        <div class="sec-head"><span class="sec-num">03</span><div><h2>◄ Cloud DevOps</h2><p>السحابة كمُسرّع للبناء والاختبار والنشر</p></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>موارد قابلة للتوسّع</h3>
+            <p>عندما تعمل فرق DevOps في السحابة تحصل على وصول أسهل إلى <strong>موارد عتادية قابلة للتوسّع</strong> تساعد على بناء واختبار ونشر التحديثات والعروض الجديدة بسرعة أكبر.</p>
+            <ul class="clean-list"><li>تخصيص موارد إضافية عند ذروة الطلب ثم تقليصها</li><li>دفع مقابل الاستخدام الفعلي بدل شراء خوادم دائمة</li><li>إتاحة بيئات متعددة للمطورين في دقائق</li></ul>
+          </div>
+          <div class="panel">
+            <h3>Virtualization &amp; Containerization</h3>
+            <div class="tech-card"><span>🖥️</span><div><b>Virtualization</b><p>تشغيل عدة أنظمة/خوادم افتراضية على عتاد واحد لعزل البيئات.</p></div></div>
+            <div class="tech-card"><span>📦</span><div><b>Containerization (Docker)</b><p>حزم التطبيق مع كل تبعياته في بيئة متطابقة تعمل على أي جهاز أو سحابة.</p></div></div>
+            <div class="callout ok">✅ النتيجة: تطوير واختبار <strong>في بيئات متطابقة simultaneous</strong>، فلا يظهر خطأ «يعمل عندي فقط».</div>
+          </div>
         </div>
-      </article>
+      </section>
 
-      <!-- 7 -->
-      <article class="slide" id="s07" data-title="What is Git?">
-        <h2>Git</h2>
-        <h3>◄ What is Git?</h3>
-        <ul>
-          <li>Git is an <strong>open source and free Version Control Management</strong> — يُختصر <strong>VCM</strong>.</li>
-          <li>باستخدام Git يمكنك <strong>إدارة التغييرات على الملفات عبر الزمن</strong>: معرفة من غيّر ماذا ومتى، والرجوع لأي نسخة سابقة، والعمل على فروع مستقلة.</li>
-          <li>تستخدم Git من الطرفية <strong>Git Bash</strong> أو أي طرفية أخرى مثل <strong>PowerShell</strong> و<strong>CMD</strong>.</li>
-        </ul>
-      </article>
+      <section class="section" id="devops-benefits" data-nav="DevOps Benefits" data-track="DevOps">
+        <div class="sec-head"><span class="sec-num">04</span><div><h2>◄ DevOps Benefits</h2><p>ثلاث ركائز: الكود، التحسين، والأمان</p></div></div>
+        <div class="grid3 benefit-grid">
+          <div class="benefit b1"><div class="b-ico">⚡</div><h3>1. CODE</h3><ul><li>إصدار أسرع وأكثر تكراراً</li><li>إصلاح الأخطاء (Bug fixes) بسرعة</li><li>الميزات تصل للسوق مبكراً</li></ul></div>
+          <div class="benefit b2"><div class="b-ico">📈</div><h3>2. IMPROVEMENT SUPPORT</h3><ul><li>تكرارات ومراقبة واختبار مستمرة</li><li>تجربة مستخدم إيجابية</li><li>ميزة تنافسية قوية</li></ul></div>
+          <div class="benefit b3"><div class="b-ico">🛡️</div><h3>3. SECURITY</h3><ul><li>أفضل ممارسات ولوائح الأمان</li><li>إدارة أمنية مدمجة ومؤتمتة</li><li>مراقبة أمنية مستمرة</li></ul></div>
+        </div>
+      </section>
 
-      <!-- 8 -->
-      <article class="slide" id="s08" data-title="Git Installation">
-        <h3>◄ Git Installation</h3>
-        <ol>
-          <li>اذهب إلى رابط تثبيت Git لنظام Windows: <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">https://git-scm.com/download/win</a></li>
-          <li>اتبع تعليمات التثبيت لتبدأ باستخدام Git.</li>
-          <li>تأكد من تحميل <strong>أحدث إصدار</strong> من Git.</li>
-          <li>اختر ما يناسب جهازك: <strong>64-bit</strong> أو <strong>32-bit</strong>.</li>
-        </ol>
-        <div class="code-wrap"><pre><code>git --version   # للتحقق من التثبيت</code></pre></div>
-      </article>
+      <section class="section" id="devops-tools" data-nav="Adaptability &amp; Tools" data-track="DevOps">
+        <div class="sec-head"><span class="sec-num">05</span><div><h2>◄ Adaptability / How to Begin?</h2><h2 style="margin-top:.5rem">◄ DevOps Tools</h2><p>عناوين وردت في السلايدات مع رسوم توضيحية + أمثلة الأدوات الشائعة</p></div></div>
+        <div class="callout warn">📌 هذان العنوانان ظهرا في السلايد الأصلي كعناوين فقط مع صور/أيقونات لم تصل كنص؛ مجموعة الأدوات أدناه تكميل تعليمي متوافق مع المحتوى.</div>
+        <div class="tools-board">
+          <div class="tool-col"><h4>Plan &amp; Code</h4><span>Git</span><span>GitHub</span><span>GitLab</span><span>Jira</span></div>
+          <div class="tool-col"><h4>Build &amp; Test</h4><span>Jenkins</span><span>GitHub Actions</span><span>Maven</span><span>Selenium</span></div>
+          <div class="tool-col"><h4>Deploy &amp; Infra</h4><span>Docker</span><span>Kubernetes</span><span>Ansible</span><span>Terraform</span></div>
+          <div class="tool-col"><h4>Monitor &amp; Host</h4><span>Prometheus</span><span>Grafana</span><span>Firebase</span><span>Netlify</span></div>
+        </div>
+        <div class="panel" style="margin-top:18px"><h3>كيف تبدأ في فريقك؟</h3><ol class="clean-list"><li>ابدأ بنسخة بسيطة: مستودع Git + فرع رئيسي محمي.</li><li>أضف اختبارات آلية وخطوة Build عند كل push (CI).</li><li>أتمت النشر إلى بيئة اختبار ثم الإنتاج (CD).</li><li>أضف مراقبة وتنبيهات، ثم طوّر الأمان (Secrets / RBAC).</li></ol></div>
+      </section>
 
-      <!-- 9 -->
-      <article class="slide" id="s09" data-title="Steps to Start using Git">
-        <h3>◄ Steps to Start using Git — الإعداد الأولي والمساعدة</h3>
-        <p>افتح <strong>Git Bash</strong> وحدّد اسم المستخدم والبريد الإلكتروني والفرع الرئيسي <sup class="recon">*</sup>:</p>
-        <div class="code-wrap"><pre><code>git config --global user.name "Your Name"
+      <!-- ============ GIT ============ -->
+      <section class="track-banner t-git-banner" id="track-git">
+        <span>MODULE 02</span><h2>إدارة الإصدارات بـ Git</h2><p>من أول init إلى آخر merge</p>
+      </section>
+
+      <section class="section" id="git-intro" data-nav="What is Git?" data-track="Git">
+        <div class="sec-head"><span class="sec-num">06</span><div><h2>Git · ◄ What is Git?</h2><p>نظام إدارة إصدارات مجاني ومفتوح المصدر</p></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <ul class="clean-list big">
+              <li>Git is an <strong>open source and free Version Control Management</strong> — يُختصر <strong>VCM</strong>.</li>
+              <li>تُدار عبره <strong>التغييرات على الملفات عبر الزمن</strong>: من غيّر ماذا، ومتى، ولماذا، مع إمكانية الرجوع لأي نقطة.</li>
+              <li>تُستخدم من <strong>Git Bash</strong> أو <strong>PowerShell</strong> أو <strong>CMD</strong> أو داخل <strong>VS Code</strong>.</li>
+            </ul>
+            <div class="pill-row"><span>تتبّع التاريخ</span><span>الفروع Branches</span><span>الدمج Merge</span><span>الاستعادة Restore</span><span>التعاون</span></div>
+          </div>
+          <div class="panel">
+            <h3>◄ Git Installation</h3>
+            <ol class="clean-list">
+              <li>افتح <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">https://git-scm.com/download/win</a></li>
+              <li>اتبع خطوات التثبيت.</li>
+              <li>حمّل <strong>أحدث إصدار</strong> (Latest version).</li>
+              <li>اختر <strong>64-bit</strong> أو <strong>32-bit</strong> حسب جهازك.</li>
+            </ol>
+            <div class="code-block"><div class="code-head"><span>التحقق من التثبيت</span><button class="copy-btn">نسخ</button></div><pre><code>git --version</code></pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="git-setup" data-nav="Config, Help &amp; Init" data-track="Git">
+        <div class="sec-head"><span class="sec-num">07</span><div><h2>◄ Steps to Start using Git</h2><p>الإعداد الأولي، المساعدة، وإنشاء المستودع</p></div></div>
+        <div class="tabs" data-tabs="setup">
+          <button class="tab active" data-tab="cfg">1. الاسم والبريد ✱</button>
+          <button class="tab" data-tab="help">2. المساعدة والشاشة</button>
+          <button class="tab" data-tab="init">3. إنشاء Repository</button>
+        </div>
+        <div class="tab-panel active" data-panel="cfg">
+          <p>افتح <strong>Git Bash</strong> وحدّد اسم المستخدم والبريد والفرع الرئيسي:</p>
+          <div class="code-block"><div class="code-head"><span>git config</span><button class="copy-btn">نسخ</button></div><pre><code>git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
-git config --global init.defaultBranch main</code></pre></div>
-        <p>للتحقق من إضافة الاسم والبريد:</p>
-        <div class="code-wrap"><pre><code>git config --list</code></pre></div>
-        <p>الحصول على مساعدة Git (يعرض كل أوامر <code>git config</code> ومهامها، ويفتح موقع مساعدة أوفلاين، ومسح الشاشة):</p>
-        <div class="code-wrap"><pre><code>git help config
-git help --web config     # موقع مساعدة أوفلاين
-clear                     # مسح الشاشة</code></pre></div>
-        <p class="note"><sup class="recon">*</sup> الأوامر اللي بين نجمة أُعيد كتابتها نصياً بناءً على شرح السلايد لأنها كانت صوراً.</p>
-      </article>
+git config --global init.defaultBranch main
 
-      <!-- 10 -->
-      <article class="slide" id="s10" data-title="Create a git repository">
-        <h3>◄ Create a git repository</h3>
-        <ol>
-          <li>انتقل إلى مجلد المشروع: <code>cd path/to/project</code></li>
-          <li>أنشئ مستودعاً: <code>git init</code></li>
-          <li>ارجع لمجلد المشروع ستجد مجلد/ملف <code>.git</code>؛ إن لم يظهر فعّل خيار <em>Show hidden items</em>.</li>
-          <li>ارجع إلى Git Bash واكتب الأمر التالي لمعرفة حالة الفرع والملفات:</li>
-        </ol>
-        <div class="code-wrap"><pre><code>git status</code></pre></div>
-        <div class="callout"><strong>NOTE:</strong> <strong>Untracked Files</strong> هي ملفات لم يتتبّعها Git بعد؛ أي تغييرات تحدث عليها لا يهتم بها Git حتى تضيفها للتتبع.</div>
-      </article>
+# للتحقق من الإضافة:
+git config --list</code></pre></div>
+        </div>
+        <div class="tab-panel" data-panel="help">
+          <p>الحصول على مساعدة Git (يعرض كل أوامر <code>git config</code> ومهامها، يفتح موقع مساعدة أوفلاين، يمسح الشاشة):</p>
+          <div class="code-block"><div class="code-head"><span>git help &amp; clear</span><button class="copy-btn">نسخ</button></div><pre><code>git help config
+git help --web config    # offline website for git help
+clear                    # مسح الشاشة</code></pre></div>
+        </div>
+        <div class="tab-panel" data-panel="init">
+          <div class="two-col">
+            <div><ol class="clean-list"><li><code>cd path/to/project</code> — انتقل لمجلد المشروع</li><li><code>git init</code> — أنشئ المستودع</li><li>ستجد <code>.git</code>؛ إن لم يظهر فعّل <em>Show hidden items</em></li><li><code>git status</code> — حالة الفرع والملفات</li></ol></div>
+            <div class="callout warn"><strong>NOTE:</strong> <strong>Untracked Files</strong> هي ملفات لم يتتبّعها Git بعد؛ أي تغييرات تحدث عليها لا يهتم بها Git حتى تضيفها عبر <code>git add</code>.</div>
+          </div>
+        </div>
+        <p class="footnote">✱ الأوامر المعلّمة بنجمة أُعيد كتابتها نصياً مكان الصور في السلايد الأصلي.</p>
+      </section>
 
-      <!-- 11 -->
-      <article class="slide" id="s11" data-title="Track Files &amp; .gitignore">
-        <h3>◄ Track Files</h3>
-        <p>لكي يتتبع Git ملفاً معيّناً:</p>
-        <div class="code-wrap"><pre><code>git add file.txt</code></pre></div>
-        <h3 style="margin-top:1.4rem">◄ Create a git ignore file</h3>
-        <p>لتجاهل ملفات لا تريد إدخالها تحت إدارة الإصدارات:</p>
-        <ol>
-          <li>داخل مجلد المشروع أنشئ ملف نصي جديداً.</li>
-          <li>سمّه <code>.gitignore</code> ثم احذف الامتداد <code>.txt</code>.</li>
-          <li>افتحه بـ Notepad واكتب:</li>
-        </ol>
-        <div class="code-wrap"><pre><code># ignore all .txt files
+      <!-- محاكي Git التفاعلي -->
+      <section class="section" id="git-sim" data-nav="محاكي سير عمل Git" data-track="Git">
+        <div class="sec-head"><span class="sec-num">08</span><div><h2>🧪 محاكي سير عمل Git</h2><p>اضغط على الخطوات وشاهد الأمر وحالة المستودع تتغيّر أمامك</p></div></div>
+        <div class="sim">
+          <div class="sim-controls" id="simControls"></div>
+          <div class="sim-body">
+            <div class="sim-left">
+              <div class="sim-term-head"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><b>git-bash — simulator</b></div>
+              <div class="sim-term" id="simTerm"></div>
+              <div class="sim-command"><span>$</span> <code id="simCmd">git init</code> <button class="mini-copy" id="simCopy">نسخ</button></div>
+            </div>
+            <div class="sim-right">
+              <h4>حالة المستودع</h4>
+              <div class="sim-state" id="simState"></div>
+              <div class="sim-explain" id="simExplain"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="git-track" data-nav="Track, Ignore, Commit &amp; Diff" data-track="Git">
+        <div class="sec-head"><span class="sec-num">09</span><div><h2>◄ Track Files · .gitignore · Commit · Changes</h2><p>دورة حياة الملف داخل المستودع</p></div></div>
+        <div class="flow-steps">
+          <div class="fs"><span class="fs-n">1</span><b>Untracked</b><p>ملف جديد لا يهتم به Git</p></div>
+          <div class="fs"><span class="fs-n">2</span><b>Staged</b><p>بعد <code>git add</code></p></div>
+          <div class="fs"><span class="fs-n">3</span><b>Committed</b><p>بعد <code>git commit -m</code></p></div>
+          <div class="fs"><span class="fs-n">4</span><b>Modified</b><p>عند تعديله لاحقاً</p></div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>◄ Track Files &amp; .gitignore</h3>
+            <div class="code-block"><div class="code-head"><span>تتبع ملف / كل الملفات</span><button class="copy-btn">نسخ</button></div><pre><code>git add file.txt
+git add .</code></pre></div>
+            <ol class="clean-list"><li>أنشئ ملفاً نصياً في مجلد المشروع</li><li>سمّه <code>.gitignore</code> واحذف الامتداد <code>.txt</code></li><li>اكتب داخله:</li></ol>
+            <div class="code-block"><div class="code-head"><span>.gitignore</span><button class="copy-btn">نسخ</button></div><pre><code># ignore all .txt files
 *.txt</code></pre></div>
-        <ol start="4"><li>احفظ الملف، ثم نفّذ <code>git status</code> مجدداً: ستجد كل ملفات <code>.txt</code> مُتجاهَلة.</li></ol>
-        <h3 style="margin-top:1.4rem">◄ Track all files</h3>
-        <div class="code-wrap"><pre><code>git add .</code></pre></div>
-      </article>
+            <p>ثم نفّذ <code>git status</code> مرة أخرى: ستُتجاهل كل ملفات <code>.txt</code>.</p>
+          </div>
+          <div class="panel">
+            <h3>◄ Commit &amp; Changes</h3>
+            <p><strong>Commit</strong> = لقطة (snapshot) لمشروعك في لحظة زمنية محددة، مع <strong>رسالة توضيحية</strong>:</p>
+            <div class="code-block"><div class="code-head"><span>commit + status + diff</span><button class="copy-btn">نسخ</button></div><pre><code>git commit -m "Add initial project files"
+git status
+git diff          # أين حدثت التغييرات بالضبط؟</code></pre></div>
+            <div class="callout info">بعد الـ commit لن توجد ملفات بانتظار الـ commit؛ لكن إذا عدّلت ملفاً سيظهر كـ <code>modified</code> في <code>git status</code>.</div>
+          </div>
+        </div>
+      </section>
 
-      <!-- 12 -->
-      <article class="slide" id="s12" data-title="Commit Files">
-        <h3>◄ Commit Files</h3>
-        <p><strong>Commit</strong> يعني التقاط <em>لقطة (snapshot)</em> لمشروعك في نقطة زمنية محددة: شكل المشروع بالضبط في تلك اللحظة. عند عمل commit يجب كتابة <strong>رسالة commit</strong> توضّح التغيير.</p>
-        <div class="code-wrap"><pre><code>git commit -m "Add initial project files"</code></pre></div>
-        <p>إذا نفّذت <code>git status</code> مجدداً لن تجد ملفات بانتظار الـ commit. لكن عند تعديل أي ملف سيظهر لك كـ <em>modified</em>.</p>
-      </article>
+      <section class="section" id="git-stage-edit" data-nav="Staging, Editing &amp; Log" data-track="Git">
+        <div class="sec-head"><span class="sec-num">10</span><div><h2>◄ Staging · Editing Files · Commit Log</h2><p>التحكم الدقيق في التغييرات واسترجاعها</p></div></div>
+        <div class="grid3">
+          <div class="panel"><h3>Staging</h3><div class="code-block"><div class="code-head"><span>أوامر التجهيز</span><button class="copy-btn">نسخ</button></div><pre><code>git add file.txt
+git restore --staged file.txt
+git commit -am "Update files"</code></pre></div><p><code>add</code> يجهّز التغيير، <code>restore --staged</code> يُرجعه، و<code>-am</code> يتخطى Staging للملفات المتتبَّعة.</p></div>
+          <div class="panel"><h3>Editing Files</h3><div class="code-block"><div class="code-head"><span>استرجاع / إعادة تسمية</span><button class="copy-btn">نسخ</button></div><pre><code>git restore file.txt
+git checkout -- file.txt   # قديم
+git mv old.txt new.txt</code></pre></div><p>لاسترجاع ملف محذوف أو التراجع عن تعديله، ولتغيير اسمه مع تتبّع Git.</p></div>
+          <div class="panel"><h3>Commit Log</h3><div class="code-block"><div class="code-head"><span>سجل الـ commits</span><button class="copy-btn">نسخ</button></div><pre><code>git log
+git log --oneline</code></pre></div><p>يعرض كل الـ commits وتفاصيلها: المعرّف، المؤلف، التاريخ، والرسالة.</p></div>
+        </div>
+      </section>
 
-      <!-- 13 -->
-      <article class="slide" id="s13" data-title="Changes">
-        <h3>◄ Changes</h3>
-        <p>اكتب <code>git diff</code> لمعرفة <strong>أين حدثت التغييرات بالضبط</strong> (الأسطر المضافة/المحذوفة)، ثم مرّر للأسفل لقراءة التفاصيل.</p>
-        <div class="code-wrap"><pre><code>git diff</code></pre></div>
-      </article>
-
-      <!-- 14 -->
-      <article class="slide" id="s14" data-title="Staging">
-        <h3>◄ Staging</h3>
-        <p>هي الخطوة الثانية بعد التغييرات: تضيف الملف إلى <strong>منطقة التجهيز (Staging Area)</strong> أو تُزيله منها:</p>
-        <div class="code-wrap"><pre><code>git add file.txt               # تجهيز التغيير للـ commit
-git restore --staged file.txt  # إرجاعه إلى حالة غير مُجهَّز</code></pre></div>
-        <p><code>add</code> يجعل تغييراتك جاهزة للـ commit، و<code>restore --staged</code> يُرجعها لوضع «غير جاهز».</p>
-        <p>إذا أردت تخطي خطوة الـ staging والـ commit مباشرة للملفات المتتبَّعة:</p>
-        <div class="code-wrap"><pre><code>git commit -am "Update files"</code></pre></div>
-      </article>
-
-      <!-- 15 -->
-      <article class="slide" id="s15" data-title="Editing Files">
-        <h3>◄ Editing Files</h3>
-        <p>إذا حُذفت بعض الملفات وتريد <strong>استرجاعها</strong>:</p>
-        <div class="code-wrap"><pre><code>git restore file.txt
-# أو في الإصدارات القديمة:
-git checkout -- file.txt</code></pre></div>
-        <p>لتغيير <strong>اسم ملف</strong>:</p>
-        <div class="code-wrap"><pre><code>git mv old-name.txt new-name.txt</code></pre></div>
-      </article>
-
-      <!-- 16 -->
-      <article class="slide" id="s16" data-title="Commit Log">
-        <h3>◄ Commit Log</h3>
-        <p>لرؤية كل الـ commits وجميع تفاصيلها (المؤلف، التاريخ، الرسالة، المعرّف):</p>
-        <div class="code-wrap"><pre><code>git log
-git log --oneline        # عرض مختصر في سطر لكل commit</code></pre></div>
-      </article>
-
-      <!-- 17 -->
-      <article class="slide" id="s17" data-title="Creating Another Branch">
-        <h3>◄ Creating Another Branch</h3>
-        <p>تنشئ فرعاً آخر لتعمل عليه بتغييراتك، ثم تدمج كل التغييرات في الفرع الرئيسي <code>main</code>:</p>
-        <div class="code-wrap"><pre><code>git branch feature-x        # 1) إنشاء فرع جديد
-git branch                  # 2) معرفة عدد الفروع
-git switch feature-x        # 3) الانتقال للفرع الجديد (أو: git checkout feature-x)
+      <section class="section" id="git-branches" data-nav="Branches, Merge &amp; Delete" data-track="Git">
+        <div class="sec-head"><span class="sec-num">11</span><div><h2>◄ Creating Another Branch · Merge &amp; Delete</h2><p>اعمل بأمان على فرع مستقل ثم ادمجه في main</p></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>الخطوات الثماني من السلايد</h3>
+            <div class="code-block"><div class="code-head"><span>branch workflow</span><button class="copy-btn">نسخ</button></div><pre><code>git branch feature-x        # 1) إنشاء فرع جديد
+git branch                  # 2) عرض عدد الفروع
+git switch feature-x        # 3) الانتقال للفرع (أو checkout)
 # 4) أجّل أي تعديلات في مشروعك
 git add .
 git commit -m "Work on feature-x"   # 5) Commit
-git switch main             # 6) العودة للفرع الرئيسي
+git switch main             # 6) العودة للرئيسي
 git merge feature-x         # 7) الدمج إلى main
 git branch -d feature-x     # 8) حذف الفرع بعد الانتهاء</code></pre></div>
-      </article>
+            <div class="callout warn">⚠️ <strong>لا يمكنك حذف الفرع وأنت بداخله</strong> — انتقل إلى فرع آخر أولاً مثل <code>git switch main</code>.</div>
+          </div>
+          <div class="panel branch-visual">
+            <h3>رسم بياني للفروع</h3>
+            <div class="graph">
+              <div class="g-row"><span class="g-label">main</span><div class="g-line"><i class="commit">C1</i><i class="commit">C2</i><i class="commit merge-node">M</i></div></div>
+              <div class="g-row"><span class="g-label">feature-x</span><div class="g-line offset"><i class="commit branch-node">B</i><i class="commit">C3</i><i class="commit">C4</i></div></div>
+            </div>
+            <ul class="clean-list"><li><code>git branch</code> يعرض الفروع وعددها</li><li><code>git merge feature-x</code> يُنفّذ من داخل <code>main</code></li><li><code>git branch -d</code> يحذف فرعاً مُدمجاً بأمان</li><li><code>git branch -D</code> للحذف القسري لفرع غير مُدمج</li></ul>
+          </div>
+        </div>
+      </section>
 
-      <!-- 18 -->
-      <article class="slide" id="s18" data-title="Merge and Delete">
-        <h3>◄ Merge and Delete</h3>
-        <p>لدمج فرع: <code>git merge &lt;branch-name&gt;</code> (من داخل الفرع الهدف مثل <code>main</code>).</p>
-        <p>لحذف فرع: <code>git branch -d &lt;branch-name&gt;</code></p>
-        <div class="callout">⚠️ <strong>لا يمكنك حذف الفرع وأنت بداخله</strong> — انتقل إلى فرع آخر أولاً (مثل <code>git switch main</code>) ثم احذفه.</div>
-      </article>
+      <section class="section" id="git-cheatsheet" data-nav="جدول أوامر Git" data-track="Git">
+        <div class="sec-head"><span class="sec-num">12</span><div><h2>📋 Git Cheat Sheet</h2><p>كل أوامر السلايدات في جدول واحد قابل للبحث</p></div></div>
+        <div class="table-tools"><input id="cmdFilter" type="search" placeholder="فلترة الأوامر... مثال: merge / restore / config"></div>
+        <div class="table-wrap"><table id="cmdTable"><thead><tr><th>الأمر</th><th>الوظيفة</th><th>القسم</th></tr></thead><tbody></tbody></table></div>
+      </section>
 
-      <!-- 19 -->
-      <article class="slide" id="s19" data-title="GitHub">
-        <h2>GitHub</h2>
-        <ul>
-          <li><strong>Create a GitHub Account:</strong> أنشئ حساباً في <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</li>
-          <li><strong>Create a GitHub Repository:</strong> اضغط <em>New repository</em> واتبع الخطوات (اسم المستودع، عام/خاص، ويمكن إضافة README).</li>
-          <li>ثم انسخ الأوامر من صفحة المستودع لربط مستودعك المحلي الموجود ورفعه <sup class="recon">*</sup>:</li>
-        </ul>
-        <div class="code-wrap"><pre><code>git remote add origin https://github.com/USERNAME/REPO.git
+      <!-- ============ GITHUB ============ -->
+      <section class="track-banner t-gh-banner" id="track-github">
+        <span>MODULE 03</span><h2>GitHub والتعاون</h2><p>من المستودع المحلي إلى العمل الجماعي</p>
+      </section>
+
+      <section class="section" id="github-intro" data-nav="GitHub Account &amp; Repo" data-track="GitHub">
+        <div class="sec-head"><span class="sec-num">13</span><div><h2>GitHub</h2><p>إنشاء الحساب والمستودع وربط المشروع المحلي</p></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <ol class="clean-list big">
+              <li><strong>Create a GitHub Account:</strong> أنشئ حساباً في <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</li>
+              <li><strong>Create a GitHub Repository:</strong> <em>New repository</em> ← اسم المستودع، عام/خاص، ويمكن إضافة README.</li>
+              <li>انسخ الأوامر من صفحة المستودع لربط مستودعك المحلي الموجود ورفعه ✱:</li>
+            </ol>
+            <div class="code-block"><div class="code-head"><span>ربط ورفع أولي</span><button class="copy-btn">نسخ</button></div><pre><code>git remote add origin https://github.com/USERNAME/REPO.git
 git branch -M main
 git push -u origin main</code></pre></div>
-        <p>بعد الـ push يمكنك <strong>تعديل أو حذف الملفات مباشرة من محرّر GitHub على الإنترنت</strong>.</p>
-        <p class="note"><sup class="recon">*</sup> أوامر الربط والـ push أُضيفت نصياً مكان الصور في السلايد.</p>
-      </article>
-
-      <!-- 20 -->
-      <article class="slide" id="s20" data-title="Collaboration &amp; VS Code">
-        <h3>◄ Collaboration in GitHub</h3>
-        <p>يوفّر GitHub مساحة تعاون تضيف إليها من تريد:</p>
-        <ol>
-          <li>افتح حسابك في GitHub.</li>
-          <li>اختر <strong>Settings</strong> من قائمة الحساب.</li>
-          <li>من الشريط الجانبي اختر <strong>Collaborators</strong>.</li>
-          <li>اضغط <strong>Add people</strong>، ثم أدخل بريد الشخص واضغط <strong>Send invitation</strong>.</li>
-        </ol>
-        <h3 style="margin-top:1.4rem">◄ GitHub with Visual Studio Code</h3>
-        <ol>
-          <li>يجب أن يكون لديك حساب GitHub.</li>
-          <li>استخدم <strong>أحدث إصدار من VS Code</strong>.</li>
-          <li>سجّل الدخول ثم استخدم أيقونة <em>Source Control</em> للـ commit والـ push والـ pull وإنشاء الفروع مباشرة من المحرر <sup class="recon">*</sup>.</li>
-        </ol>
-      </article>
-
-      <!-- 21 -->
-      <article class="slide" id="s21" data-title="مواقع الاستضافة الأربعة">
-        <h2>◄ استضافة صفحات HTML على 4 منصات</h2>
-        <div class="grid2">
-          <div class="card"><h3>1. GitHub Pages</h3><p>استضافة مجانية مباشرة من مستودع GitHub. ارفع ملفات الموقع ثم فعّل <em>Settings → Pages</em>.</p><span class="tag">مجاني · مناسب للمشاريع والمستودعات</span></div>
-          <div class="card"><h3>2. Netlify</h3><p>اسحب مجلد الموقع إلى <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> أو اربط المستودع؛ ينشر خلال ثوانٍ.</p><span class="tag">مجاني · نشر فوري + CI</span></div>
-          <div class="card"><h3>3. InfinityFree</h3><p>استضافة PHP/MySQL مجانية؛ ارفع الملفات داخل <code>htdocs</code> عبر File Manager أو FileZilla (FTP).</p><span class="tag">مجاني · يدعم PHP + MySQL</span></div>
-          <div class="card"><h3>4. Firebase Hosting</h3><p>استضافة Google السريعة مع Firestore؛ تُنشر عبر <code>firebase deploy</code>.</p><span class="tag">مجاني · Firestore + HTTPS</span></div>
+            <p>بعد الـ push يمكنك <strong>تعديل أو حذف الملفات مباشرة من محرّر GitHub على الإنترنت</strong>.</p>
+          </div>
+          <div class="panel">
+            <h3>دورة المزامنة اليومية</h3>
+            <div class="sync-flow"><div>💻 محلي</div><span>⇄</span><div>☁️ GitHub</div></div>
+            <div class="code-block"><div class="code-head"><span>الأوامر الأكثر استخداماً</span><button class="copy-btn">نسخ</button></div><pre><code>git pull origin main       # جلب آخر تعديلات الفريق
+git add .
+git commit -m "Update"
+git push origin main       # رفع تعديلاتك</code></pre></div>
+            <div class="callout info">💡 عند العمل مع فريق: اسحب (<code>pull</code>) قبل الدفع (<code>push</code>) لتجنّب تعارضات الـ merge.</div>
+          </div>
         </div>
-      </article>
+      </section>
 
-      <!-- 22 -->
-      <article class="slide" id="s22" data-title="Firebase Hosting &amp; Firestore">
-        <h2>◄ Step-by-Step: Hosting by Firebase</h2>
-        <div class="steps">
-          <div><strong>Step 1 — تثبيت الأدوات:</strong> ثبّت <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS)</a> ثم تحقق وأثبّت Firebase CLI:</div>
-          <div class="code-wrap"><pre><code>node -v
+      <section class="section" id="github-collab" data-nav="Collaboration &amp; VS Code" data-track="GitHub">
+        <div class="sec-head"><span class="sec-num">14</span><div><h2>◄ Collaboration &amp; GitHub with VS Code</h2><p>إضافة الأعضاء وإدارة العمل من المحرر</p></div></div>
+        <div class="two-col">
+          <div class="panel"><h3>إضافة متعاونين (Collaborators)</h3><ol class="clean-list"><li>افتح حسابك في GitHub</li><li>اختر <strong>Settings</strong> من قائمة الحساب</li><li>من الشريط الجانبي اختر <strong>Collaborators</strong></li><li>اضغط <strong>Add people</strong></li><li>أدخل بريد الشخص واضغط <strong>Send invitation</strong></li></ol></div>
+          <div class="panel"><h3>GitHub with Visual Studio Code</h3><ol class="clean-list"><li>يجب أن يكون لديك <strong>حساب GitHub</strong></li><li>استخدم <strong>أحدث إصدار من VS Code</strong></li><li>سجّل الدخول من <em>Accounts</em> ثم استخدم أيقونة <em>Source Control</em> للـ Commit / Push / Pull / الفروع ✱</li></ol><div class="pill-row"><span>Sign in</span><span>Clone</span><span>Stage</span><span>Commit</span><span>Sync</span><span>Branches</span></div></div>
+        </div>
+      </section>
+
+      <!-- ============ HOSTING ============ -->
+      <section class="track-banner t-host-banner" id="track-hosting">
+        <span>MODULE 04</span><h2>استضافة صفحات HTML</h2><p>GitHub Pages · Netlify · InfinityFree · Firebase</p>
+      </section>
+
+      <section class="section" id="hosting-compare" data-nav="المنصات الأربع" data-track="Hosting">
+        <div class="sec-head"><span class="sec-num">15</span><div><h2>◄ مواقع الاستضافة الأربعة</h2><p>اختر المنصة المناسبة لمشروعك</p></div></div>
+        <div class="filter-chips" id="hostFilters">
+          <button class="chip active" data-filter="all">الكل</button>
+          <button class="chip" data-filter="static">صفحات ثابتة HTML</button>
+          <button class="chip" data-filter="db">قاعدة بيانات</button>
+          <button class="chip" data-filter="git">نشر من Git</button>
+        </div>
+        <div class="host-grid" id="hostGrid">
+          <div class="host-card" data-tags="static git"><div class="host-top"><span class="host-ico">🐙</span><span class="host-no">01</span></div><h3>GitHub Pages</h3><p>استضافة مجانية مباشرة من مستودع GitHub. ارفع الملفات ثم فعّل <em>Settings → Pages</em>.</p><ul><li>مجاني 100%</li><li>ربط تلقائي بالمستودع</li><li>HTTPS تلقائي</li></ul><div class="host-url">https://USERNAME.github.io/REPO/</div></div>
+          <div class="host-card" data-tags="static git"><div class="host-top"><span class="host-ico">🌐</span><span class="host-no">02</span></div><h3>Netlify</h3><p>اسحب مجلد الموقع إلى <em>Netlify Drop</em> أو اربط المستودع؛ ينشر خلال ثوانٍ.</p><ul><li>نشر فوري بالسحب والإفلات</li><li>CI تلقائي من Git</li><li>Deploy Previews</li></ul><div class="host-url">https://SITE.netlify.app</div></div>
+          <div class="host-card" data-tags="static db"><div class="host-top"><span class="host-ico">♾️</span><span class="host-no">03</span></div><h3>InfinityFree</h3><p>استضافة PHP/MySQL مجانية؛ ارفع الملفات داخل <code>htdocs</code> عبر File Manager أو FileZilla.</p><ul><li>يدعم PHP + MySQL</li><li>phpMyAdmin</li><li>نطاق فرعي مجاني</li></ul><div class="host-url">https://SITE.infinityfreeapp.com</div></div>
+          <div class="host-card" data-tags="static db"><div class="host-top"><span class="host-ico">🔥</span><span class="host-no">04</span></div><h3>Firebase Hosting</h3><p>استضافة Google السريعة مع <strong>Firestore</strong>؛ تُنشر عبر <code>firebase deploy</code>.</p><ul><li>CDN عالمي سريع</li><li>Firestore NoSQL</li><li>HTTPS وSSL مجاني</li></ul><div class="host-url">https://PROJECT-ID.web.app</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="firebase-guide" data-nav="Firebase (9 خطوات)" data-track="Hosting">
+        <div class="sec-head"><span class="sec-num">16</span><div><h2>🔥 Step-by-Step: Hosting by Firebase</h2><p>تثبيت الأدوات → Firestore → نشر الموقع والتحقق</p></div></div>
+        <div class="steps-list">
+          <div class="step-item"><span class="step-n">1</span><div><h4>Install Tools on Your Computer</h4><p>ثبّت <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS / Recommended)</a>، ثم تحقق وأثبّت Firebase CLI:</p>
+            <div class="code-block"><div class="code-head"><span>Terminal / CMD</span><button class="copy-btn">نسخ</button></div><pre><code>node -v
 npm -v
 npm install -g firebase-tools
-firebase --version</code></pre></div>
-          <div><strong>Step 2 — إنشاء مشروع:</strong> افتح <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> ← <em>Add project</em> ← اختر اسماً (مثل <code>anood-shop</code>) ← <em>Create Project</em>.</div>
-          <div><strong>Step 3 — تفعيل Firestore:</strong> <em>Build → Firestore Database → Create database</em> ← اختر <em>Start in test mode</em> والموقع (مثل <code>europe-west</code> أو <code>us-central</code>). ⚠️ وضع الاختبار مفتوح للجميع ولا يصلح لتطبيق حقيقي بدون قواعد أمان.</div>
-          <div><strong>Step 4 — تسجيل الدخول:</strong> <code>firebase login</code> (تفتح المتصفح لتسجيل الدخول بحساب Google).</div>
-          <div><strong>Step 5 — تجهيز المجلد:</strong> أنشئ مجلداً (مثل <code>firebase-app</code>) وافتح الطرفية داخله ثم <code>firebase init</code>:</div>
-          <div class="table-wrap"><table><tr><th>السؤال</th><th>الإجابة</th></tr><tr><td>What do you want to use?</td><td>Space لاختيار <strong>Hosting</strong></td></tr><tr><td>Associate with project</td><td>اختر مشروعك من القائمة</td></tr><tr><td>Public directory?</td><td><code>public</code> ثم Enter</td></tr><tr><td>Configure as single-page app?</td><td><code>y</code></td></tr><tr><td>Overwrite index.html?</td><td><code>n</code> لكتابة الكود يدوياً</td></tr></table></div>
-          <div><strong>Step 6 — كتابة <code>public/index.html</code></strong> (نموذج إضافة منتج يُخزَّن في Firestore):</div>
-          <div class="code-wrap"><pre><code>&lt;!DOCTYPE html&gt;
+firebase --version</code></pre></div></div></div>
+          <div class="step-item"><span class="step-n">2</span><div><h4>Create a Firebase Project</h4><p>افتح <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> ← <em>Add project</em> ← اختر اسماً مثل <code>anood-shop</code> ← (اختياري) عطّل Google Analytics ← <em>Create Project</em>.</p></div></div>
+          <div class="step-item"><span class="step-n">3</span><div><h4>Enable Firestore Database</h4><p><em>Build → Firestore Database → Create database</em> ← <strong>Start in test mode</strong> + اختر الموقع (<code>europe-west</code> أو <code>us-central</code>).</p><div class="callout warn">⚠️ في وضع الاختبار تكون قاعدة البيانات مفتوحة للجميع؛ لا تستخدمها في تطبيق حقيقي دون قواعد أمان.</div></div></div>
+          <div class="step-item"><span class="step-n">4</span><div><h4>Login to Firebase CLI</h4><div class="code-block"><div class="code-head"><span>تسجيل الدخول</span><button class="copy-btn">نسخ</button></div><pre><code>firebase login</code></pre></div><p>تفتح نافذة متصفح لتسجيل الدخول بحساب Google نفسه.</p></div></div>
+          <div class="step-item"><span class="step-n">5</span><div><h4>Prepare Your Project Folder</h4><p>أنشئ مجلداً (مثل <code>firebase-app</code>) وافتح الطرفية بداخله ثم <code>firebase init</code> وأجب:</p>
+            <div class="table-wrap"><table><thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead><tbody><tr><td>What do you want to use?</td><td><kbd>Space</kbd> لاختيار <strong>Hosting</strong></td></tr><tr><td>Associate with project</td><td>اختر مشروعك من القائمة</td></tr><tr><td>Public directory?</td><td><code>public</code> ثم <kbd>Enter</kbd></td></tr><tr><td>Configure as single-page app?</td><td><code>y</code></td></tr><tr><td>Overwrite index.html?</td><td><code>n</code> لكتابة الكود يدوياً</td></tr></tbody></table></div></div></div>
+          <div class="step-item"><span class="step-n">6</span><div><h4>Write <code>public/index.html</code> — نموذج Add Product</h4>
+            <div class="code-block"><div class="code-head"><span>Anood's Store · firebase 8.10.0</span><button class="copy-btn">نسخ</button></div><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
@@ -306,7 +435,7 @@ firebase --version</code></pre></div>
     &lt;button type="submit"&gt;Add Product&lt;/button&gt;
   &lt;/form&gt;
   &lt;script&gt;
-    // من Firebase Console &gt; Project Settings &gt; General &gt; SDK Setup and Config
+    // Firebase Console &gt; Project Settings &gt; General &gt; SDK Setup and Config
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -317,6 +446,7 @@ firebase --version</code></pre></div>
     };
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
+
     // التعامل مع الفورم
     const form = document.getElementById("productForm");
     form.addEventListener("submit", async (e) =&gt; {
@@ -334,63 +464,97 @@ firebase --version</code></pre></div>
     });
   &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre></div>
-          <div><strong>Step 7 — نسخ بيانات <code>firebaseConfig</code>:</strong> <em>Settings → Project settings → Your apps → Web (&lt;/&gt;)</em> ← <em>Add app</em> إن لم يوجد، ثم انسخ القيم إلى الكود.</div>
-          <div><strong>Step 8 — النشر:</strong> <code>firebase deploy</code> ← يظهر <code>Hosting URL: https://your-project-id.web.app</code>.</div>
-          <div><strong>Step 9 — التحقق:</strong> افتح <em>Firestore Database</em> وستجد collection باسم <code>products</code> تحتوي المنتجات المضافة من الفورم.</div>
+&lt;/html&gt;</code></pre></div></div></div>
+          <div class="step-item"><span class="step-n">7</span><div><h4>Copy Firebase Config Data</h4><p><em>Settings → Project settings → Your apps → Web (&lt;/&gt;)</em> ← <em>Add app</em> إن لزم ← انسخ قيم <code>firebaseConfig</code> إلى الكود.</p></div></div>
+          <div class="step-item"><span class="step-n">8</span><div><h4>Deploy the Website on Firebase Hosting</h4><div class="code-block"><div class="code-head"><span>النشر</span><button class="copy-btn">نسخ</button></div><pre><code>firebase deploy
+# ✔ Deploy complete!
+# Hosting URL: https://your-project-id.web.app</code></pre></div></div></div>
+          <div class="step-item"><span class="step-n">9</span><div><h4>Make Sure Data is Being Added</h4><p>ارجع إلى <em>Firestore Database</em> وستجد collection جديدة باسم <code>products</code> تحتوي المنتجات التي أضفتها من الفورم.</p></div></div>
         </div>
-      </article>
+      </section>
 
-      <!-- 23 -->
-      <article class="slide" id="s23" data-title="InfinityFree (PHP + MySQL)">
-        <h2>◄ Step-by-Step: Upload a PHP + MySQL Project on InfinityFree</h2>
-        <div class="steps">
-          <div><strong>1. إنشاء حساب:</strong> <a href="https://infinityfree.net/" target="_blank" rel="noopener">infinityfree.net</a> ← <em>Sign Up Now</em> ← أدخل البيانات ← فعّل الحساب من رابط البريد.</div>
-          <div><strong>2. إنشاء موقع:</strong> <em>Create Account / New Hosting Account</em> ← اختر subdomain مثل <code>yoursite.infinityfreeapp.com</code> ← انتظر إنشاء الاستضافة.</div>
-          <div><strong>3. رفع الملفات:</strong> ضع كل الملفات <strong>مباشرة داخل <code>htdocs</code></strong> (وليس داخل مجلد فرعي) إما عبر <em>File Manager</em> أو عبر <em>FileZilla (FTP)</em> باستخدام hostname وusername وpassword من لوحة التحكم.</div>
-          <div><strong>4. إنشاء قاعدة MySQL:</strong> من لوحة التحكم ← <em>MySQL Databases</em> ← أنشئ قاعدة ومستخدمًا وكلمة مرور، واحفظ: Database Name / Username / Password / Host Name (غالباً <code>sqlXXX.infinityfree.com</code>).</div>
-          <div><strong>5. إنشاء الجداول:</strong> افتح <em>phpMyAdmin</em> ← اختر القاعدة ← تبويب <em>SQL</em> ← الصق الكود ثم <em>Go</em> (أو استورد ملف <code>.sql</code> من تبويب Import):</div>
-          <div class="code-wrap"><pre><code>CREATE TABLE tasks (
+      <section class="section" id="infinity-guide" data-nav="InfinityFree (7 خطوات)" data-track="Hosting">
+        <div class="sec-head"><span class="sec-num">17</span><div><h2>♾️ Upload a PHP + MySQL Project on InfinityFree</h2><p>من إنشاء الحساب حتى اختبار تطبيق To-Do</p></div></div>
+        <div class="steps-list">
+          <div class="step-item"><span class="step-n">1</span><div><h4>Create an Account</h4><p><a href="https://infinityfree.net/" target="_blank" rel="noopener">infinityfree.net</a> ← <em>Sign Up Now</em> ← أدخل البريد وكلمة المرور ← فعّل من رابط البريد.</p></div></div>
+          <div class="step-item"><span class="step-n">2</span><div><h4>Create a New Website (Hosting Account)</h4><p><em>Create Account / New Hosting Account</em> ← اختر subdomain مثل <code>yoursite.infinityfreeapp.com</code> ← انتظر جاهزية الاستضافة.</p></div></div>
+          <div class="step-item"><span class="step-n">3</span><div><h4>Upload Your Project Files</h4><p>ضع الملفات <strong>مباشرة داخل <code>htdocs</code></strong> (وليس داخل مجلد فرعي):</p><ul class="clean-list"><li><strong>A. File Manager:</strong> Control Panel → File Manager → <code>htdocs</code> → Upload</li><li><strong>B. FTP (FileZilla):</strong> خذ Hostname / Username / Password من اللوحة ← اتصل ← ارفع إلى <code>htdocs</code></li></ul></div></div>
+          <div class="step-item"><span class="step-n">4</span><div><h4>Create a MySQL Database</h4><p><em>MySQL Databases</em> ← أنشئ قاعدة ومستخدمًا وكلمة مرور، واحفظ: Database Name · Username · Password · Host Name (غالباً <code>sqlXXX.infinityfree.com</code>).</p></div></div>
+          <div class="step-item"><span class="step-n">5</span><div><h4>Upload the Database (Create Tables)</h4><p>افتح <em>phpMyAdmin</em> ← اختر القاعدة ← تبويب <em>SQL</em> ← الصق الكود ثم <em>Go</em> (أو استورد ملف <code>.sql</code> من <em>Import</em>):</p>
+            <div class="code-block"><div class="code-head"><span>tasks.sql</span><button class="copy-btn">نسخ</button></div><pre><code>CREATE TABLE tasks (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
   is_done TINYINT(1) DEFAULT 0
-);</code></pre></div>
-          <div><strong>6. تعديل <code>config.php</code> للاتصال بالقاعدة:</strong></div>
-          <div class="code-wrap"><pre><code>&lt;?php
+);</code></pre></div></div></div>
+          <div class="step-item"><span class="step-n">6</span><div><h4>Edit <code>config.php</code></h4><div class="code-block"><div class="code-head"><span>config.php</span><button class="copy-btn">نسخ</button></div><pre><code>&lt;?php
 $servername = "your_database_host";  // e.g., sqlXXX.infinityfree.com
 $username = "your_database_username";
 $password = "your_database_password";
 $dbname = "your_database_name";
+
 $conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
+if ($conn-&gt;connect_error) {
   die("Connection failed: " . $conn-&gt;connect_error);
 }
-?&gt;</code></pre></div>
-          <div><strong>7. الاختبار:</strong> افتح النطاق (domain) الخاص بك وجرّب: إضافة مهمة، تحديدها كمنجزة، ثم حذفها.</div>
+?&gt;</code></pre></div><p>استبدل القيم الأربع ببيانات قاعدتك الحقيقية.</p></div></div>
+          <div class="step-item"><span class="step-n">7</span><div><h4>Test Your Website</h4><p>افتح نطاقك وجرّب: <strong>إضافة مهمة</strong> ← <strong>تحديدها كمنجزة</strong> ← <strong>حذفها</strong>.</p></div></div>
         </div>
-      </article>
+      </section>
 
-      <!-- 24 -->
-      <article class="slide" id="s24" data-title="أوامر النشر السريعة">
-        <h2>◄ ملخص نشر هذا الموقع على المنصات الأربع</h2>
-        <p>مجلد الموقع هذا يحتوي <code>index.html</code> و<code>styles.css</code> و<code>app.js</code> في الجذر، لذلك يمكن رفعه كما هو على أي منصة:</p>
-        <div class="table-wrap"><table>
-          <tr><th>المنصة</th><th>الطريقة</th><th>الرابط الناتج</th></tr>
-          <tr><td><strong>1. GitHub Pages</strong></td><td><code>git push</code> ثم <em>Settings → Pages → Deploy from branch main</em> (أو عبر GitHub Actions المرفق)</td><td><code>https://USERNAME.github.io/REPO/</code></td></tr>
-          <tr><td><strong>2. Netlify</strong></td><td>اسحب المجلد إلى <code>app.netlify.com/drop</code> أو اربط المستودع (يقرأ <code>netlify.toml</code>)</td><td><code>https://SITE.netlify.app</code></td></tr>
-          <tr><td><strong>3. InfinityFree</strong></td><td>ارفع <code>index.html</code> و<code>styles.css</code> و<code>app.js</code> داخل <code>htdocs</code></td><td><code>https://SITE.infinityfreeapp.com</code></td></tr>
-          <tr><td><strong>4. Firebase</strong></td><td>عبّئ <code>projectId</code> في <code>.firebaserc</code> ثم <code>firebase deploy --only hosting</code></td><td><code>https://PROJECT-ID.web.app</code></td></tr>
-        </table></div>
-        <div class="callout">📄 التفاصيل الكاملة لكل منصة في ملف <code>DEPLOY_GUIDE.md</code> داخل نفس المجلد.</div>
-      </article>
+      <section class="section" id="deploy-cheat" data-nav="أوامر النشر السريعة" data-track="Hosting">
+        <div class="sec-head"><span class="sec-num">18</span><div><h2>🚀 ملخص نشر هذا الموقع على المنصات الأربع</h2><p>نفس ملفات <code>index.html</code> + <code>styles.css</code> + <code>app.js</code> تعمل على الجميع</p></div></div>
+        <div class="grid2">
+          <div class="deploy-card"><h3>1. GitHub Pages</h3><div class="code-block"><div class="code-head"><span>Push + تفعيل Pages</span><button class="copy-btn">نسخ</button></div><pre><code>git add .
+git commit -m "Publish slides"
+git push
+# Settings → Pages → main / (root)</code></pre></div></div>
+          <div class="deploy-card"><h3>2. Netlify</h3><div class="code-block"><div class="code-head"><span>Drop أو CLI</span><button class="copy-btn">نسخ</button></div><pre><code># اسحب المجلد إلى app.netlify.com/drop
+npm install -g netlify-cli
+netlify login
+netlify deploy --prod --dir=.</code></pre></div></div>
+          <div class="deploy-card"><h3>3. InfinityFree</h3><div class="code-block"><div class="code-head"><span>رفع إلى htdocs</span><button class="copy-btn">نسخ</button></div><pre><code># File Manager أو FileZilla
+# ارفع index.html + styles.css + app.js
+# مباشرة داخل htdocs/</code></pre></div></div>
+          <div class="deploy-card"><h3>4. Firebase</h3><div class="code-block"><div class="code-head"><span>Hosting</span><button class="copy-btn">نسخ</button></div><pre><code>firebase login
+# عبّئ projectId في .firebaserc
+firebase deploy --only hosting</code></pre></div></div>
+        </div>
+      </section>
+
+      <!-- ============ QUIZ ============ -->
+      <section class="section" id="quiz" data-nav="🎯 اختبار تفاعلي" data-track="Quiz">
+        <div class="sec-head"><span class="sec-num">19</span><div><h2>🎯 اختبر معلوماتك</h2><p>10 أسئلة من محتوى السلايدات مع التصحيح الفوري</p></div></div>
+        <div class="quiz-box">
+          <div class="quiz-top"><span id="quizCounter">السؤال 1 / 10</span><span id="quizScore">النتيجة: 0</span></div>
+          <div class="quiz-progress"><div id="quizBar"></div></div>
+          <h3 id="quizQuestion"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback" hidden></div>
+          <div class="quiz-actions"><button class="btn btn-primary" id="quizNext" hidden>السؤال التالي ←</button><button class="btn btn-ghost" id="quizReset">إعادة الاختبار</button></div>
+        </div>
+      </section>
+
+      <!-- ============ GLOSSARY ============ -->
+      <section class="section" id="glossary" data-nav="معجم المصطلحات" data-track="Quiz">
+        <div class="sec-head"><span class="sec-num">20</span><div><h2>📖 معجم المصطلحات</h2><p>أهم المفاهيم التي وردت في السلايدات</p></div></div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div><h3>DevOps &amp; Git/GitHub · استضافة الويب</h3><p>إعداد المحتوى: <strong>T.A Alanowd Fawaz</strong> · تحويل إلى منصة تفاعلية HTML/CSS/JS</p></div>
+          <div class="footer-links"><a href="#hero">الأعلى ↑</a><a href="#git-cheatsheet">أوامر Git</a><a href="#hosting-compare">الاستضافة</a><button id="footerPrint">🖨️ حفظ PDF</button></div>
+        </div>
+      </footer>
     </main>
   </div>
 
-  <footer class="nav-bar">
-    <button id="prevBtn" class="nav-btn">→ السابق</button>
-    <span id="slideCounter">1 / 24</span>
-    <button id="nextBtn" class="nav-btn">التالي ←</button>
-  </footer>
+  <!-- أزرار التنقل العائم -->
+  <div class="fab-nav">
+    <button id="fabPrev" title="السابق">→</button>
+    <span id="fabCounter">1 / 20</span>
+    <button id="fabNext" title="التالي">←</button>
+  </div>
 
   <script src="app.js"></script>
 </body>
