@@ -3,7 +3,7 @@
 محتوى هذا المجلد:
 - `index.html` — السلايدات كصفحة ويب عربية متجاوبة (24 شريحة، تنقّل بالأسهم، نسخ الأوامر، طباعة PDF)
 - `styles.css`، `app.js` — التنسيق والتفاعل (بدون أي مكتبات خارجية)
-- `.github/workflows/deploy.yml` — نشر تلقائي على GitHub Pages
+- `github-pages-workflow.yml.example` — مثال Workflow اختياري للنشر التلقائي (يتطلب صلاحية `workflow` في GitHub Token)
 - `netlify.toml` — إعداد Netlify
 - `firebase.json` + `.firebaserc` — إعداد Firebase Hosting
 - `.nojekyll` — تعطيل Jekyll على GitHub Pages
@@ -20,9 +20,11 @@ git init
 git add .
 git commit -m "Publish DevOps slides site"
 gh repo create devops-slides --public --source=. --remote=origin --push
-gh api -X PUT /repos/r30204380-ux/devops-slides/pages -f "source[branch]=main" -f "source[path]=/"
+gh api -X POST /repos/r30204380-ux/devops-slides/pages -f "build_type=legacy" -f "source[branch]=main" -f "source[path]=/"
 ```
 الرابط: `https://r30204380-ux.github.io/devops-slides/`
+
+> ملاحظة: تم تفعيل النشر من الفرع `main` مباشرة لأن Token الحالي لا يملك صلاحية `workflow`؛ إن أردت النشر عبر Actions انسخ `github-pages-workflow.yml.example` إلى `.github/workflows/deploy.yml` بعد منح صلاحية `workflow`، ثم غيّر مصدر Pages إلى **GitHub Actions**.
 
 أو يدوياً: ارفع المجلد إلى مستودع جديد ← **Settings → Pages → Build and deployment → Deploy from a branch → main / (root)**.
 
